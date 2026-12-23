@@ -173,7 +173,7 @@ body{padding-bottom:78px}
 <section id="handovers" data-nav="about">
   <div class="w">
     <div class="rvs" id="rvs">
-      <div class="rvh"><h2 data-i="rv_h">Reviews on Google</h2><p class="lead" data-i="rv_p">See what customers say about Hua Yang at #04-22 Carros Centre.</p></div>
+      <div class="rvh"><h2 data-i="rv_h">What customers say</h2><p class="lead" data-i="rv_p">A real review on Google. Tap it to see all our reviews.</p></div>
       <div class="rtrk" id="revs" tabindex="0" aria-label="Google review screenshots"></div>
       <div class="rd" id="revd"></div>
       <button class="btn b-line rmore" id="rmore" type="button" aria-expanded="false"></button>
@@ -458,7 +458,9 @@ const FB = '';
 const ORDER = []; // handover photos img/h1..hN.jpg for the gallery; the first one sits in About // handover photos img/h1..h11.jpg, Hua Yang ones first
 const VALS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
 // Screenshots of real 5-star Google reviews (other shops' signs blurred, nothing else changed).
-const REVIEWS = []; // add Eric's own Google review screenshots here
+const REVIEWS = [
+  ['omar.png', 505, 359, 'Omar Karim, 5 stars: Had a great experience purchasing my car from Hua Yang Credit! The entire process was fast, smooth and hassle-free. Everything was handled professionally, making the car-buying experience pleasant and stress-free. Special thanks to Eric for his excellent assistance, friendly service and prompt arrangements throughout the process.'],
+];
 let revOpen = false;
 const TABS = ['book', 'tradein', 'coe', 'loan', 'ask'];
 const PQP = { A: 132668, B: 131323, month: ['December 2026', '2026 年 12 月'] };
@@ -526,7 +528,7 @@ const T = {
   q3:["My COE is expiring soon. Can you help?","我的 COE 快到期了，可以帮忙吗？"], a3:["Yes, Hua Yang does COE renewal. Send me your plate number and I'll quote you based on the current PQP.","可以，华阳有做续 COE。发我车牌，我按最新的 PQP 给你报价。"],
   vd_h:["COE expiring soon?","COE 快到期了？"], vd_p:["In 36 seconds: renew 5 years, 10 years, or change car. Free car health check if your COE ends within 12 months.","36 秒讲清楚：续 5 年、续 10 年，还是换车。COE 一年内到期，免费车况检查。"],
   vd_s:["Has sound · Chinese with English subtitles","有声音 · 中文讲解，英文字幕"], vd_cta:["Get a COE quote","拿 COE 报价"],
-  rv_h:["Reviews on Google","Google 评价"], rv_p:["See what customers say about Hua Yang at #04-22 Carros Centre.","看看客户在 Google 上怎么评价 Carros Centre #04-22 的华阳。"],
+  rv_h:["What customers say","客户怎么说"], rv_p:["A real review on Google. Tap it to see all our reviews.","Google 上的真实评价，点一下看我们所有的评价。"],
   rv_more:["More reviews","更多评价"], rv_less:["Fewer reviews","收起评价"],
   hv_h:["Recent handovers","最近交车"], hv_p:["Some of the customers who collected their cars with me.","一些跟我提车的客户。"],
   rv_read:["Read Hua Yang's Google reviews","看华阳的 Google 评价"], rv_write:["Bought from me? Leave a review","跟我买过车？留个评价吧"],
@@ -683,7 +685,7 @@ function renderReviews() {
   // reviews with a photo go in the row; the text-only one sits beside the heading on wide screens
   const withPhoto = REVIEWS.filter(r => r[2] > 400), textOnly = REVIEWS.filter(r => r[2] <= 400);
   $('#revs').innerHTML = withPhoto.map((r, i) => shot(r, i > 1)).join('');
-  $('#revd').innerHTML = textOnly.map(r => shot(r, true)).join('');
+  $('#revd').innerHTML = textOnly.map((r, i) => shot(r, i > 0)).join('');
   $('#rvs').classList.toggle('open', revOpen);
   $('#rmore').textContent = t(revOpen ? 'rv_less' : 'rv_more');
   $('#rmore').hidden = REVIEWS.length < 3;
